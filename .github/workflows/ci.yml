@@ -17,10 +17,12 @@ jobs:
       DOTNET_NOLOGO: "1"
       MSBuildEnableWorkloadResolver: "false"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: "10.0.x"
+      - name: Allow the headless browser's sandbox (Ubuntu 24.04 runners restrict user namespaces)
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Restore (dependency vulnerability audit, warnings are errors)
         run: dotnet restore src/LinuxSplit.Desktop -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low -warnaserror
       - name: Known vulnerable packages (direct and transitive)
