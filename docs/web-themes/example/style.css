@@ -1,0 +1,4 @@
+body { margin: 0; background: transparent; color: #f2f2f5; font: 700 48px monospace; text-align: right; padding: 8px; }
+#split { font-size: 18px; color: #8e8e99; }
+.gold #time { color: #ffd23f; }
+.offline { opacity: .4; }

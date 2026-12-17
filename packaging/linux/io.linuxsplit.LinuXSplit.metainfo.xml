@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.linuxsplit.LinuXSplit</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>LinuXSplit</name>
+  <summary>Speedrun timer with autosplitters and LiveSplit compatibility</summary>
+  <developer id="io.github.tsufi">
+    <name>The LinuXSplit contributors</name>
+  </developer>
+  <url type="homepage">https://github.com/tsufi/LinuXSplit</url>
+  <url type="bugtracker">https://github.com/tsufi/LinuXSplit/issues</url>
+  <url type="vcs-browser">https://github.com/tsufi/LinuXSplit</url>
+  <description>
+    <p>LinuXSplit is a speedrun timer with one authoritative timer engine, LiveSplit splits and layout compatibility,
+    ASL and WebAssembly autosplitters, visual autosplitters, browser and OBS overlays, global hotkeys and integrations
+    for stream tools.</p>
+  </description>
+  <launchable type="desktop-id">io.linuxsplit.LinuXSplit.desktop</launchable>
+  <provides><binary>linuxsplit</binary><mediatype>application/x-linuxsplit-visual-autosplitter</mediatype></provides>
+  <categories><category>Game</category></categories>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0~alpha.1" type="development" date="2026-12-03"/>
+  </releases>
+</component>

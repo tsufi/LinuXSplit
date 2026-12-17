@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Phase 12: optional community content (static, versioned index; download, verification and installation through
+       the existing package validators). No UI dependency and no third-party packages; platform-independent. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LinuxSplit.Layout\LinuxSplit.Layout.csproj" />
+    <ProjectReference Include="..\LinuxSplit.Visual\LinuxSplit.Visual.csproj" />
+    <ProjectReference Include="..\LinuxSplit.Web\LinuxSplit.Web.csproj" />
+  </ItemGroup>
+</Project>

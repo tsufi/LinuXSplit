@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=LinuXSplit
+GenericName=Speedrun Timer
+Comment=Speedrunning timer with LiveSplit autosplitter support
+Exec=linuxsplit %F
+Icon=linuxsplit
+Terminal=false
+Categories=Game;
+Keywords=speedrun;timer;splits;livesplit;autosplitter;
+MimeType=application/x-linuxsplit-lxsva;application/x-linuxsplit-lxsconfig;
+StartupWMClass=linuxsplit

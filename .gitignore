@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+.vs/
+.idea/
+/reference/
+verification/
+packaging/private-patterns.txt
+/artifacts/

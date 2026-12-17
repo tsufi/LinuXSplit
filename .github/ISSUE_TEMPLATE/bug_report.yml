@@ -1,0 +1,31 @@
+name: Bug report
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please remove tokens, display URLs and personal paths from logs and screenshots. Security problems → SECURITY.md (not here).
+  - type: input
+    id: version
+    attributes: { label: Version, description: "Output of `linuxsplit --version`", placeholder: "LinuXSplit 0.1.0-alpha.1 (abc1234) · .NET … · …" }
+    validations: { required: true }
+  - type: input
+    id: system
+    attributes: { label: Distribution and desktop, placeholder: "e.g. Arch Linux, KDE Plasma 6.3 Wayland" }
+    validations: { required: true }
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Timer, Splits (.lss), Layouts / Layout Editor, ASL autosplitter, WASM autosplitter, Visual autosplitter, Web displays / OBS, Custom themes, Community content, Hotkeys, LiveSplit Server / integration API, Installation / packaging, Other]
+  - type: textarea
+    id: steps
+    attributes: { label: Steps to reproduce }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: What you expected and what happened }
+    validations: { required: true }
+  - type: textarea
+    id: log
+    attributes: { label: Log excerpt, description: "~/.config/linuxsplit/logs/linuxsplit.log (relevant part)", render: text }

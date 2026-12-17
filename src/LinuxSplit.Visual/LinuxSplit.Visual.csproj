@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Visual autosplitters: profiles, managed reference assets, recognition, rule engine, capture abstraction and
+       .lxsva packages. Platform-independent except the capture backends (external processes) in Capture*.cs.
+       No UI dependency and no third-party packages. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LinuxSplit.Timing\LinuxSplit.Timing.csproj" />
+    <ProjectReference Include="..\LinuxSplit.Layout\LinuxSplit.Layout.csproj" />
+  </ItemGroup>
+</Project>

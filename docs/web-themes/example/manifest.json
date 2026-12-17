@@ -1,0 +1,9 @@
+{
+  "lxsTheme": 1,
+  "name": "Example Neon Timer",
+  "version": "1.1.0",
+  "author": "LinuXSplit",
+  "description": "Minimal theme showing the read-only theme API: timer, current split and a gold-split flash.",
+  "entry": "index.html",
+  "options": [{ "key": "accent", "label": "Accent colour", "default": "#ff2a3d" }]
+}

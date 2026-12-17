@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 2,
+  "name": "Split Ring Compact",
+  "direction": "vertical",
+  "width": 320,
+  "style": {
+    "fontFamily": "",
+    "fontSize": 14,
+    "textColor": "#FFFFFFFF",
+    "aheadColor": "#FF00CC36",
+    "behindColor": "#FFCC1200",
+    "goldColor": "#FFD8AF1F",
+    "pausedColor": "#FF7A7A7A",
+    "notRunningColor": "#FFACACAC",
+    "personalBestColor": "#FF16A6FF",
+    "overflow": "shrinkThenEllipsis",
+    "minFontScale": 0.75,
+    "background": {
+      "kind": "solid",
+      "color1": "#FF0F0F0F",
+      "color2": "#FF1C1C1C",
+      "imagePath": "",
+      "imageOpacity": 1
+    }
+  },
+  "components": [
+    {
+      "type": "title",
+      "displayName": "Title",
+      "showGame": true,
+      "showCategory": true,
+      "showAttemptCount": true,
+      "fontSize": 0,
+      "textColor": "",
+      "padding": 2,
+      "background": null
+    },
+    {
+      "type": "splits",
+      "displayName": "Splits",
+      "visibleSplits": 10,
+      "autoFill": true,
+      "upcomingSplits": 1,
+      "alwaysShowLastSplit": true,
+      "showDelta": true,
+      "showSegmentTime": false,
+      "currentSplitColor": "#FF3373F4",
+      "cleanSubsplitNames": true,
+      "fontSize": 0,
+      "textColor": "",
+      "padding": 2,
+      "background": null
+    },
+    {
+      "type": "timer",
+      "displayName": "Timer",
+      "source": "current",
+      "decimals": 2,
+      "timerFontSize": 0,
+      "showTimingMethodLabel": false,
+      "fontSize": 0,
+      "textColor": "",
+      "padding": 2,
+      "background": null
+    },
+    {
+      "type": "previousSegment",
+      "displayName": "Previous Segment",
+      "label": "Previous Segment",
+      "fontSize": 0,
+      "textColor": "",
+      "padding": 2,
+      "background": null
+    },
+    {
+      "type": "sumOfBest",
+      "displayName": "Sum of Best",
+      "label": "Sum of Best",
+      "fontSize": 0,
+      "textColor": "",
+      "padding": 2,
+      "background": null
+    },
+    {
+      "type": "autosplitterStatus",
+      "displayName": "Autosplitter Status",
+      "showWhenDetached": true,
+      "fontSize": 0,
+      "textColor": "",
+      "padding": 2,
+      "background": null
+    }
+  ]
+}

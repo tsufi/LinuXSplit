@@ -1,0 +1,8 @@
+{
+  "lxsTheme": 1,
+  "name": "Alpha test",
+  "version": "1.0",
+  "author": "LinuXSplit",
+  "description": "Regression fixture for OBS transparency: opaque, 50% transparent and fully transparent regions, a dark colour scheme, and a live timer.",
+  "entry": "index.html"
+}

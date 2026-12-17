@@ -1,0 +1,14 @@
+:root {
+  --lxs-void: #050506;
+  --lxs-panel: #0E0E11;
+  --lxs-line: #22222A;
+  --lxs-ember: #3A0F16;
+  --lxs-neonred: #FF2A3D;
+  --lxs-hotcore: #FFC2C8;
+  --lxs-text: #F2F2F5;
+  --lxs-muted: #8E8E99;
+  --lxs-ahead: #3DFFA0;
+  --lxs-behind: #FF2A3D;
+  --lxs-gold: #FFD23F;
+  --lxs-neon-glow: 0 0 6px #FF2A3D, 0 0 18px #FF2A3D, 0 0 36px rgba(255,42,61,.45);
+}

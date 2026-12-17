@@ -1,0 +1,42 @@
+MIT-licensed components bundled with LinuXSplit release packages
+================================================================
+
+Each component below is licensed under the MIT License (text at the end), with the copyright notice shown. Copyright
+notices are taken from the components' package metadata and licence files. Licence files that ship with a component
+(SkiaSharp, HarfBuzzSharp, the .NET runtime and its third-party notices, Roslyn's third-party notices) are included
+next to this file in release packages.
+
+- Avalonia 12.2.1 (Avalonia, Avalonia.Desktop, .X11, .Skia, .HarfBuzz, .FreeDesktop, .FreeDesktop.AtSpi, .Native,
+  .Win32, .Remote.Protocol, .Themes.Fluent, .Fonts.Inter, .Headless) — Copyright 2013-2026 © The AvaloniaUI Project
+  https://github.com/AvaloniaUI/Avalonia
+- SkiaSharp 3.119.4 and SkiaSharp.NativeAssets.Linux — Copyright (c) 2015-2016 Xamarin, Inc.; Copyright (c) 2017-2018
+  Microsoft Corporation (see SkiaSharp-LICENSE.txt). The native library bundles Skia (BSD-3-Clause, Google) and other
+  libraries listed in SkiaSharp's third-party notices: https://github.com/mono/SkiaSharp
+- HarfBuzzSharp 8.3.1.3 and HarfBuzzSharp.NativeAssets.Linux — © Microsoft Corporation (see HarfBuzzSharp-LICENSE.txt);
+  HarfBuzz itself is under the "Old MIT" licence: https://github.com/harfbuzz/harfbuzz/blob/main/COPYING
+- MicroCom.Runtime 0.11.7 — Copyright 2021 © Nikita Tsukanov — https://github.com/kekekeks/MicroCom
+- Tmds.DBus.Protocol 0.94.1 — Copyright Tom Deseyn — https://github.com/tmds/Tmds.DBus
+- Microsoft.Data.Sqlite.Core 10.0.16 — © Microsoft Corporation — https://github.com/dotnet/efcore
+- Microsoft.CodeAnalysis.CSharp and Microsoft.CodeAnalysis.Common 5.0.0 (Roslyn) — Copyright (c) .NET Foundation and
+  Contributors — https://github.com/dotnet/roslyn (third-party notices: Roslyn-ThirdPartyNotices.rtf)
+- .NET runtime (Microsoft.NETCore.App) — Copyright (c) .NET Foundation and Contributors (see dotnet-runtime-LICENSE.TXT
+  and dotnet-runtime-THIRD-PARTY-NOTICES.TXT)
+- LiveSplit and LiveSplit.ScriptableAutoSplit (ported code in LinuXSplit) — Copyright (c) 2013 Christopher Serr and
+  Sergey Papushin (full notice in THIRD_PARTY_NOTICES.md)
+- livesplit-core auto-splitting runtime ABI (re-implemented, used under MIT) — Copyright (c) 2017 Christopher Serr,
+  Sergey Papushin, Cris Hall-Ramos
+
+The MIT License
+---------------
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

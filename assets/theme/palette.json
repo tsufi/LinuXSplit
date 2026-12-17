@@ -1,0 +1,46 @@
+{
+  "Void": {
+    "hex": "#050506",
+    "use": "App background"
+  },
+  "Panel": {
+    "hex": "#0E0E11",
+    "use": "Cards, rows"
+  },
+  "Line": {
+    "hex": "#22222A",
+    "use": "Borders"
+  },
+  "Ember": {
+    "hex": "#3A0F16",
+    "use": "Active row, unlit segments"
+  },
+  "NeonRed": {
+    "hex": "#FF2A3D",
+    "use": "Brand, focus, behind"
+  },
+  "HotCore": {
+    "hex": "#FFC2C8",
+    "use": "Neon highlight"
+  },
+  "Text": {
+    "hex": "#F2F2F5",
+    "use": "Primary text"
+  },
+  "Muted": {
+    "hex": "#8E8E99",
+    "use": "Labels"
+  },
+  "Ahead": {
+    "hex": "#3DFFA0",
+    "use": "Ahead of comparison"
+  },
+  "Behind": {
+    "hex": "#FF2A3D",
+    "use": "Behind comparison"
+  },
+  "Gold": {
+    "hex": "#FFD23F",
+    "use": "Gold split / best segment"
+  }
+}

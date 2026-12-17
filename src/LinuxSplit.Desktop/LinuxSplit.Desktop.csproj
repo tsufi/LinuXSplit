@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- LinuXSplit desktop application (Avalonia, code-only UI). Also serves as its own isolated ASL host (asl-host). -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>linuxsplit</AssemblyName>
+    <RootNamespace>LinuxSplit.Desktop</RootNamespace>
+    <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Headless" Version="12.2.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- LinuXSplit Split Ring branding: window icon, splash image (Assets) and resource dictionaries (*.axaml, compiled). -->
+    <AvaloniaResource Include="Assets\**" Exclude="Assets\**\*.axaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Help menu: user guides, the licence and third-party notices travel with the application (every package). -->
+    <None Include="..\..\docs\README.md;..\..\docs\quick-start.md;..\..\docs\installation.md;..\..\docs\troubleshooting.md;..\..\docs\faq.md;..\..\docs\livesplit-migration.md;..\..\docs\splits-editor.md;..\..\docs\comparisons-and-history.md;..\..\docs\native-storage.md;..\..\docs\autosplitters.md;..\..\docs\layout-compatibility.md;..\..\docs\visual-autosplitters.md;..\..\docs\lxsva-format.md;..\..\docs\desktop-integration.md;..\..\docs\obs-setup.md;..\..\docs\web-displays.md;..\..\docs\lan-setup.md;..\..\docs\versioning.md;..\..\docs\supported-platforms.md;..\..\docs\known-limitations.md"
+          Link="docs\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\LICENSE;..\..\THIRD_PARTY_NOTICES.md" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LinuxSplit.Probe\LinuxSplit.Probe.csproj" />
+    <ProjectReference Include="..\LinuxSplit.Layout\LinuxSplit.Layout.csproj" />
+    <ProjectReference Include="..\LinuxSplit.Integration\LinuxSplit.Integration.csproj" />
+    <ProjectReference Include="..\LinuxSplit.Visual\LinuxSplit.Visual.csproj" />
+    <ProjectReference Include="..\LinuxSplit.Community\LinuxSplit.Community.csproj" />
+    <ProjectReference Include="..\LinuxSplit.Timing\LinuxSplit.Timing.csproj" />
+    <ProjectReference Include="..\LinuxSplit.Library\LinuxSplit.Library.csproj" />
+  </ItemGroup>
+</Project>

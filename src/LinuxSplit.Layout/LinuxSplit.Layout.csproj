@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Renderer-independent layouts, layout evaluation, profiles, backups and portable configuration. No UI dependency. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LinuxSplit.Timing\LinuxSplit.Timing.csproj" />
+  </ItemGroup>
+</Project>

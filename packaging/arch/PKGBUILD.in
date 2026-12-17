@@ -1,0 +1,38 @@
+# Maintainer: LinuXSplit contributors
+# Binary package from the portable release (for a future AUR "linuxsplit-bin"; not submitted).
+# Until a public release exists, put linuxsplit-@VERSION@-linux-x64.tar.gz next to this file and run: makepkg -si
+pkgname=linuxsplit-bin
+_ver=@VERSION@
+pkgver=@PKGVER@
+pkgrel=1
+pkgdesc="Speedrun timer with autosplitters, LiveSplit compatibility and OBS overlays"
+arch=('x86_64')
+url="https://github.com/tsufi/LinuXSplit"
+license=('GPL-3.0-or-later')
+depends=('glibc' 'gcc-libs' 'zlib' 'icu' 'openssl' 'fontconfig' 'freetype2' 'libpng' 'expat' 'libx11' 'libxext' 'libxi' 'libxrandr' 'libxcursor' 'libice' 'libsm' 'hicolor-icon-theme')
+optdepends=('xdg-desktop-portal: global hotkeys on Wayland and screen capture'
+            'xdg-desktop-portal-kde: KDE Plasma portal backend'
+            'gstreamer: visual autosplitter capture (PipeWire, V4L2)'
+            'gst-plugins-good: V4L2 capture cards and webcams'
+            'gst-plugin-pipewire: Wayland screen and window capture')
+provides=('linuxsplit')
+conflicts=('linuxsplit')
+options=('!strip' '!debug')
+source=("linuxsplit-${_ver}-linux-x64.tar.gz")
+sha256sums=('@SHA256@')
+
+package() {
+  cd "linuxsplit-${_ver}-linux-x64"
+  install -d "$pkgdir/opt/linuxsplit" "$pkgdir/usr/bin"
+  cp -a app/. "$pkgdir/opt/linuxsplit/"
+  ln -s /opt/linuxsplit/linuxsplit "$pkgdir/usr/bin/linuxsplit"
+  install -Dm644 share/io.linuxsplit.LinuXSplit.desktop "$pkgdir/usr/share/applications/io.linuxsplit.LinuXSplit.desktop"
+  install -Dm644 share/io.linuxsplit.LinuXSplit.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/io.linuxsplit.LinuXSplit.png"
+  install -Dm644 share/io.linuxsplit.LinuXSplit.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/io.linuxsplit.LinuXSplit.svg"
+  install -Dm644 share/io.linuxsplit.LinuXSplit.mime.xml "$pkgdir/usr/share/mime/packages/io.linuxsplit.LinuXSplit.xml"
+  install -Dm644 share/io.linuxsplit.LinuXSplit.metainfo.xml "$pkgdir/usr/share/metainfo/io.linuxsplit.LinuXSplit.metainfo.xml"
+  install -Dm644 THIRD_PARTY_NOTICES.md "$pkgdir/usr/share/licenses/$pkgname/THIRD_PARTY_NOTICES.md"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -d "$pkgdir/usr/share/licenses/$pkgname/third-party"
+  install -Dm644 licenses/* "$pkgdir/usr/share/licenses/$pkgname/third-party/"
+}

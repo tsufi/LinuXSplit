@@ -1,0 +1,91 @@
+{
+  "lxsCommunityIndex": 1,
+  "name": "LinuXSplit example index",
+  "description": "A local example of the community index format. Not a public service.",
+  "updated": "2026-12-02T00:00:00Z",
+  "entries": [
+    {
+      "id": "split-ring-example-theme",
+      "type": "theme",
+      "name": "Split Ring example theme",
+      "version": "1.1.0",
+      "author": "LinuXSplit",
+      "license": "MIT",
+      "tags": [
+        "obs",
+        "minimal",
+        "fps-aware"
+      ],
+      "description": "Timer and current split for OBS. Uses LinuXSplit.onFrame, so it follows the display\u0027s update rate.",
+      "requires": {
+        "linuxsplit": "0.1.0",
+        "format": 1
+      },
+      "download": {
+        "url": "packages/split-ring-example-theme-1.1.0.zip",
+        "sha256": "cecf96357f46054e0d706728b9391283382e0185b86a39bcd96e3cdcc4d6b1c9",
+        "size": 1453
+      }
+    },
+    {
+      "id": "split-ring-compact",
+      "type": "layout",
+      "name": "Split Ring Compact",
+      "version": "1.0.0",
+      "author": "LinuXSplit",
+      "license": "MIT",
+      "tags": [
+        "compact"
+      ],
+      "description": "A narrow timer layout.",
+      "requires": {
+        "linuxsplit": "0.1.0",
+        "format": 2
+      },
+      "download": {
+        "url": "packages/split-ring-compact-1.0.0.layout.json",
+        "sha256": "4949fb17e8bd67a8aeccf9fda975e3a393e75252d02074fcffcc09be37a5e76d",
+        "size": 2155
+      }
+    },
+    {
+      "id": "demo-visual",
+      "type": "lxsva",
+      "name": "Demo visual",
+      "version": "1.0.0",
+      "author": "Runner A",
+      "license": "CC-BY-4.0",
+      "description": "Example visual autosplitter: starts when the logo appears.",
+      "setup": "Capture the game window; calibrate once.",
+      "games": [
+        "Demo Game"
+      ],
+      "categories": [
+        "Any%"
+      ],
+      "platforms": [
+        "PC"
+      ],
+      "captureMethods": [
+        "window",
+        "capture card"
+      ],
+      "requires": {
+        "linuxsplit": "0.1.0",
+        "format": 1
+      },
+      "download": {
+        "url": "packages/demo-visual-1.0.0.lxsva",
+        "sha256": "c7700fb2ed0b1ee06d2021790322dab7bd68b3e7219ca8c74371df382fdd4e99",
+        "size": 2126
+      },
+      "previews": [
+        {
+          "url": "previews/demo-visual-logo.png",
+          "sha256": "3870f363eb0b9368602cfd3d0e9679ed2a79ca409185a4e64e9e446491dd24e6",
+          "size": 228
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Experimental native storage: a local SQLite library database (docs/native-storage.md). XML (.lss) stays the
+       default; this maps the same in-memory Run to tables, so the timer engine and comparisons are shared. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Microsoft.Data.Sqlite.Core (MIT) with SQLitePCLRaw's bundled e_sqlite3 (Apache-2.0; SQLite itself is public
+         domain): no system libsqlite3 is needed. See THIRD_PARTY_NOTICES.md. -->
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.16" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.14" />
+    <ProjectReference Include="..\LinuxSplit.Timing\LinuxSplit.Timing.csproj" />
+    <ProjectReference Include="..\LinuxSplit.Layout\LinuxSplit.Layout.csproj" />
+  </ItemGroup>
+</Project>

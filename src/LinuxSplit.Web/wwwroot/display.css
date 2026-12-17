@@ -1,0 +1,55 @@
+/* LinuXSplit browser display. Layout colours, fonts and backgrounds come from the layout itself. */
+@font-face { font-family: "JetBrains Mono"; src: url("/assets/fonts/JetBrainsMono-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "JetBrains Mono"; src: url("/assets/fonts/JetBrainsMono-Bold.ttf") format("truetype"); font-weight: 700; }
+html, body { margin: 0; padding: 0; background: #050506; overflow: hidden; }
+/* Transparent displays (OBS): <html> must be transparent too — its background paints the whole canvas. */
+html.lxs-transparent, html.lxs-transparent body { background: transparent !important; }
+#lxs-root { transform-origin: 0 0; display: flex; flex-direction: column; box-sizing: border-box; opacity: var(--lxs-op, 1); }
+#lxs-root.horizontal { flex-direction: row; align-items: stretch; }
+#lxs-root.horizontal .lxs-comp { flex: 1 1 0; min-width: 0; }
+.lxs-comp { box-sizing: border-box; display: flex; flex-direction: column; min-height: 0; }
+.lxs-comp.fill { flex: 1 1 auto; }
+.lxs-row { display: flex; align-items: center; white-space: nowrap; box-sizing: border-box; }
+.lxs-row.lxs-graph { display: block; }
+.lxs-graph svg { display: block; width: 100%; overflow: hidden; }
+.lxs-cell { overflow: hidden; text-overflow: ellipsis; padding: 0 var(--lxs-cellpad, 4px); font-variant-numeric: tabular-nums; }
+/* Background images on their own layer: the image's opacity does not fade the colour behind it or the text. */
+.lxs-img { position: relative; isolation: isolate; }
+.lxs-img.lxs-blur { overflow: hidden; } /* the blurred layer does not spill past the component */
+.lxs-img::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--lxs-img);
+  background-size: var(--lxs-img-size); background-position: var(--lxs-img-pos); background-repeat: var(--lxs-img-repeat); opacity: var(--lxs-img-op);
+  filter: blur(var(--lxs-img-blur, 0px)); }
+.lxs-cell.left { flex: 1 1 auto; text-align: left; min-width: 0; }
+.lxs-cell.right, .lxs-cell.center { flex: 0 0 auto; }
+/* A row that starts with a right-aligned cell (two-row values) keeps it at the right, as the desktop does. */
+.lxs-cell.right:first-child { margin-left: auto; }
+.lxs-cell.timer { flex: 1 1 auto; text-align: right; }
+.lxs-cell.center { flex: 1 1 auto; text-align: center; }
+/* Segment and game icons (LiveSplit splits files); the space is kept for rows without an icon. */
+.lxs-icon { flex: 0 0 auto; margin-right: 5px; background: center / contain no-repeat; }
+/* LiveSplit's timer gradient: the colours fill the glyphs. */
+.lxs-cell.gradient, .lxs-cell span.gradient { -webkit-background-clip: text; background-clip: text; }
+/* LiveSplit's rainbow best segments: hue in 10° steps every 100 ms (3.6 s per cycle), mixed 2:1 with white. Only
+   cells showing a best segment animate; everything else stays static. */
+.lxs-cell.rainbow { animation: lxs-rainbow 3.6s steps(6) infinite; }
+@keyframes lxs-rainbow {
+  0% { color: rgb(255, 85, 85); } 16.667% { color: rgb(255, 255, 85); } 33.333% { color: rgb(85, 255, 85); }
+  50% { color: rgb(85, 255, 255); } 66.667% { color: rgb(85, 85, 255); } 83.333% { color: rgb(255, 85, 255); } 100% { color: rgb(255, 85, 85); }
+}
+/* The theme reports its colour scheme and display.js copies it onto the frame: Chromium (and OBS) paint an opaque
+   backdrop behind an iframe whose document has a different colour scheme than the frame element. */
+iframe.lxs-theme { border: 0; width: 100%; height: 100%; position: fixed; inset: 0; background: transparent; color-scheme: normal; }
+#lxs-status { position: fixed; left: 4px; bottom: 4px; font: 12px "JetBrains Mono", monospace; color: #fff;
+  background: rgba(255, 42, 61, .85); padding: 2px 6px; border-radius: 3px; z-index: 10; }
+.lxs-stale #lxs-root { opacity: calc(.45 * var(--lxs-op, 1)); filter: grayscale(1); }
+
+/* Detailed Timer: name | timer, then label time | segment timer over two lines (cells always come in this order). */
+.lxs-row.lxs-detailed { display: grid; grid-template-columns: auto 1fr auto; column-gap: 10px; align-items: center; }
+.lxs-detailed > span { min-width: 0; overflow: hidden; white-space: nowrap; }
+.lxs-detailed > span:nth-child(1) { grid-area: 1 / 1 / 2 / 3; text-align: left; }
+.lxs-detailed > span:nth-child(2) { grid-area: 1 / 3 / 2 / 4; justify-self: end; }
+.lxs-detailed > span:nth-child(3) { grid-area: 2 / 1 / 3 / 2; }
+.lxs-detailed > span:nth-child(4) { grid-area: 2 / 2 / 3 / 3; }
+.lxs-detailed > span:nth-child(5) { grid-area: 3 / 1 / 4 / 2; }
+.lxs-detailed > span:nth-child(6) { grid-area: 3 / 2 / 4 / 3; }
+.lxs-detailed > span:nth-child(7) { grid-area: 2 / 3 / 4 / 4; justify-self: end; }

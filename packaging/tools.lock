@@ -1,0 +1,12 @@
+# Build tools fetched by packaging/build-release.sh, pinned by version and SHA-256 (official upstream releases).
+# Downloaded into ${LINUXSPLIT_TOOLS:-~/.cache/linuxsplit-build-tools} (no system-wide installation), verified before
+# every use. Checksums are the SHA-256 digests GitHub publishes for these release assets (checked 2026-12-03).
+#
+# appimagetool 1.9.1 — https://github.com/AppImage/appimagetool (MIT), release asset appimagetool-x86_64.AppImage
+APPIMAGETOOL_URL=https://github.com/AppImage/appimagetool/releases/download/1.9.1/appimagetool-x86_64.AppImage
+APPIMAGETOOL_SHA256=ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0
+# (appimagetool 1.9.1 reports itself as "continuous build (git version 8c8c91f)"; that is upstream's own label for this release asset.)
+# AppImage type 2 runtime 20251108 — https://github.com/AppImage/type2-runtime (MIT), release asset runtime-x86_64.
+# Passed to appimagetool with --runtime-file so packing never downloads an unpinned runtime.
+APPIMAGE_RUNTIME_URL=https://github.com/AppImage/type2-runtime/releases/download/20251108/runtime-x86_64
+APPIMAGE_RUNTIME_SHA256=2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d

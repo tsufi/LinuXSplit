@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-linuxsplit-lxsva">
+    <comment>LinuXSplit visual autosplitter package</comment>
+    <icon name="application-x-linuxsplit-lxsva"/>
+    <glob pattern="*.lxsva"/>
+  </mime-type>
+  <mime-type type="application/x-linuxsplit-lxsconfig">
+    <comment>LinuXSplit configuration export</comment>
+    <icon name="application-x-linuxsplit-lxsconfig"/>
+    <glob pattern="*.lxsconfig"/>
+  </mime-type>
+</mime-info>

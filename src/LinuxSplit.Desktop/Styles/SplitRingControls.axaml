@@ -1,0 +1,548 @@
+<!--
+  Split Ring control styles for the application's own windows (docs/development/design-system.md).
+  Colours come from the tokens in LinuXSplitTheme.axaml; classes are applied by Ui.cs. The user's timer layouts and
+  web display themes are not affected. Static visuals only: no animations, shadows or blur.
+-->
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Style Selector="Window">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.App}"/>
+  </Style>
+  <Style Selector="Window.timer">
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
+
+  <!-- ============================================================ Surfaces -->
+  <Style Selector="Border.panel">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.Panel}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Border.Default}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource Lxs.Radius.Panel}"/>
+    <Setter Property="Padding" Value="16"/>
+  </Style>
+  <Style Selector="Border.panel.deep">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.Sunken}"/>
+  </Style>
+  <Style Selector="Border.panel.compact">
+    <Setter Property="Padding" Value="12"/>
+  </Style>
+  <Style Selector="Border.header">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.Sunken}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Border.Default}"/>
+    <Setter Property="BorderThickness" Value="0,0,0,1"/>
+    <Setter Property="Padding" Value="16,10"/>
+  </Style>
+  <!-- Bottom action bar of a window or dialog (Cancel / Apply / Save) -->
+  <Style Selector="Border.footer">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.Sunken}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Border.Default}"/>
+    <Setter Property="BorderThickness" Value="0,1,0,0"/>
+    <Setter Property="Padding" Value="16,10"/>
+  </Style>
+  <Style Selector="Border.note">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.Panel}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Border.Default}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource Lxs.Radius.Control}"/>
+    <Setter Property="Padding" Value="12"/>
+  </Style>
+  <Style Selector="Border.separator">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Border.Default}"/>
+    <Setter Property="Height" Value="1"/>
+  </Style>
+  <Style Selector="Border.separator.vertical">
+    <Setter Property="Height" Value="20"/>
+    <Setter Property="Width" Value="1"/>
+    <Setter Property="Margin" Value="4,0"/>
+  </Style>
+  <Style Selector="Border.table">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.Sunken}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Border.Default}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource Lxs.Radius.Panel}"/>
+    <Setter Property="ClipToBounds" Value="True"/>
+  </Style>
+
+  <!-- Banners: inline feedback inside a window (info, success, warning, error). Icon + text, never colour alone. -->
+  <Style Selector="Border.banner">
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource Lxs.Radius.Control}"/>
+    <Setter Property="Padding" Value="10,7"/>
+    <Setter Property="Background" Value="{DynamicResource Lxs.Status.InfoSubtle}"/>
+    <Setter Property="BorderBrush" Value="#2A3A52"/>
+  </Style>
+  <Style Selector="Border.banner.success">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Status.SuccessSubtle}"/>
+    <Setter Property="BorderBrush" Value="#1F5A3E"/>
+  </Style>
+  <Style Selector="Border.banner.warning">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Status.WarningSubtle}"/>
+    <Setter Property="BorderBrush" Value="#5E4D14"/>
+  </Style>
+  <Style Selector="Border.banner.error">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Status.ErrorSubtle}"/>
+    <Setter Property="BorderBrush" Value="#6A1F2A"/>
+  </Style>
+  <Style Selector="Border.banner TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Text.Primary}"/>
+    <Setter Property="TextWrapping" Value="Wrap"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+
+  <!-- Pills / status badges: short words (ACTIVE, Running, Error) -->
+  <Style Selector="Border.pill">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Accent.Default}"/>
+    <Setter Property="CornerRadius" Value="99"/>
+    <Setter Property="Padding" Value="8,2"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="Border.pill.pending">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Status.Warning}"/>
+  </Style>
+  <Style Selector="Border.pill.ok">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Status.Success}"/>
+  </Style>
+  <Style Selector="Border.pill.warn">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Status.Warning}"/>
+  </Style>
+  <Style Selector="Border.pill.bad">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Status.Error}"/>
+  </Style>
+  <Style Selector="Border.pill.info">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Status.Info}"/>
+  </Style>
+  <Style Selector="Border.pill.neutral">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.Hover}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Border.Strong}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+  </Style>
+  <Style Selector="Border.pill.outline">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Accent.Default}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+  </Style>
+  <Style Selector="Border.pill > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Text.OnAccent}"/>
+    <Setter Property="FontSize" Value="{DynamicResource Lxs.Font.Caption}"/>
+    <Setter Property="FontWeight" Value="Bold"/>
+  </Style>
+  <Style Selector="Border.pill.neutral > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Text.Secondary}"/>
+  </Style>
+  <Style Selector="Border.pill.outline > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Accent.Text}"/>
+  </Style>
+
+  <!-- ============================================================ Text -->
+  <Style Selector="TextBlock.title">
+    <Setter Property="FontSize" Value="{DynamicResource Lxs.Font.Title}"/>
+    <Setter Property="FontWeight" Value="Bold"/>
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Text.Primary}"/>
+  </Style>
+  <Style Selector="TextBlock.heading">
+    <Setter Property="FontSize" Value="{DynamicResource Lxs.Font.Heading}"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Text.Primary}"/>
+  </Style>
+  <Style Selector="TextBlock.section">
+    <Setter Property="FontWeight" Value="Bold"/>
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Text.Primary}"/>
+  </Style>
+  <Style Selector="TextBlock.label">
+    <Setter Property="FontSize" Value="{DynamicResource Lxs.Font.Small}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Text.Muted}"/>
+  </Style>
+  <Style Selector="TextBlock.muted">
+    <Setter Property="FontSize" Value="{DynamicResource Lxs.Font.Small}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Text.Muted}"/>
+    <Setter Property="TextWrapping" Value="Wrap"/>
+  </Style>
+  <Style Selector="TextBlock.secondary">
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Text.Secondary}"/>
+    <Setter Property="TextWrapping" Value="Wrap"/>
+  </Style>
+  <Style Selector="TextBlock.caption">
+    <Setter Property="FontSize" Value="{DynamicResource Lxs.Font.Caption}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Text.Muted}"/>
+  </Style>
+  <!-- Validation and status text (with the word saying what happened) -->
+  <Style Selector="TextBlock.error">
+    <Setter Property="FontSize" Value="{DynamicResource Lxs.Font.Small}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Status.Error}"/>
+    <Setter Property="TextWrapping" Value="Wrap"/>
+  </Style>
+  <Style Selector="TextBlock.warning">
+    <Setter Property="FontSize" Value="{DynamicResource Lxs.Font.Small}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Status.Warning}"/>
+    <Setter Property="TextWrapping" Value="Wrap"/>
+  </Style>
+  <Style Selector="TextBlock.success">
+    <Setter Property="FontSize" Value="{DynamicResource Lxs.Font.Small}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Status.Success}"/>
+    <Setter Property="TextWrapping" Value="Wrap"/>
+  </Style>
+  <Style Selector="TextBlock.mono">
+    <Setter Property="FontFamily" Value="{DynamicResource Lxs.TimeFont}"/>
+    <Setter Property="FontSize" Value="{DynamicResource Lxs.Font.Small}"/>
+  </Style>
+  <Style Selector="TextBox.mono">
+    <Setter Property="FontFamily" Value="{DynamicResource Lxs.TimeFont}"/>
+    <Setter Property="FontSize" Value="{DynamicResource Lxs.Font.Small}"/>
+  </Style>
+  <Style Selector="ListBox.mono">
+    <Setter Property="FontFamily" Value="{DynamicResource Lxs.TimeFont}"/>
+    <Setter Property="FontSize" Value="{DynamicResource Lxs.Font.Small}"/>
+  </Style>
+
+  <!-- ============================================================ Inputs -->
+  <Style Selector="TextBox">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.App}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Border.Strong}"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource Lxs.Radius.Control}"/>
+  </Style>
+  <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.Sunken}"/>
+    <Setter Property="BorderBrush" Value="#4A4A58"/>
+  </Style>
+  <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.App}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Focus}"/>
+  </Style>
+  <Style Selector="TextBox:disabled /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.Sunken}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Border.Default}"/>
+  </Style>
+  <!-- Invalid input (Ui.SetInvalid): error outline; the message is shown as text next to it. -->
+  <Style Selector="TextBox.invalid /template/ Border#PART_BorderElement">
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Status.Error}"/>
+  </Style>
+  <Style Selector="TextBox.search">
+    <Setter Property="Padding" Value="4,5,8,5"/>
+  </Style>
+  <Style Selector="TextBox.cell">
+    <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="Padding" Value="5,2"/>
+    <Setter Property="MinHeight" Value="0"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Accent.Default}"/>
+    <Setter Property="FontSize" Value="{DynamicResource Lxs.Font.Small}"/>
+  </Style>
+  <Style Selector="ComboBox">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.App}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Border.Strong}"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource Lxs.Radius.Control}"/>
+  </Style>
+  <Style Selector="ComboBox:pointerover /template/ Border#Background">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.Sunken}"/>
+    <Setter Property="BorderBrush" Value="#4A4A58"/>
+  </Style>
+  <Style Selector="ComboBox:focus-visible /template/ Border#Background">
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Focus}"/>
+  </Style>
+  <Style Selector="NumericUpDown">
+    <Setter Property="CornerRadius" Value="{DynamicResource Lxs.Radius.Control}"/>
+  </Style>
+  <Style Selector="NumericUpDown.invalid /template/ TextBox /template/ Border#PART_BorderElement">
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Status.Error}"/>
+  </Style>
+  <Style Selector="CalendarDatePicker">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.App}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Border.Strong}"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource Lxs.Radius.Control}"/>
+  </Style>
+  <Style Selector="CheckBox">
+    <Setter Property="CornerRadius" Value="{DynamicResource Lxs.Radius.Small}"/>
+  </Style>
+  <Style Selector="Slider">
+    <Setter Property="MinHeight" Value="28"/>
+  </Style>
+  <Style Selector="ProgressBar">
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Accent.Default}"/>
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.Hover}"/>
+    <Setter Property="MinHeight" Value="4"/>
+    <Setter Property="CornerRadius" Value="2"/>
+  </Style>
+
+  <!-- ============================================================ Buttons -->
+  <!-- Default: ordinary commands. -->
+  <Style Selector="Button">
+    <Setter Property="CornerRadius" Value="{DynamicResource Lxs.Radius.Control}"/>
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.Elevated}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Border.Default}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+  </Style>
+  <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.Hover}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Border.Strong}"/>
+  </Style>
+  <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.Pressed}"/>
+  </Style>
+  <!-- Disabled: sunken surface and faint border; the text stays readable (muted, 5.6:1) so the label can still be read. -->
+  <Style Selector="Button:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.Sunken}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Text.Muted}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Border.Separator}"/>
+  </Style>
+  <!-- Keyboard focus: a red outline (Fluent's focus adorner stays on as well). -->
+  <Style Selector="Button:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Focus}"/>
+  </Style>
+  <!-- Primary: the one main action of a window (Save, Install, Start). -->
+  <Style Selector="Button.primary">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Accent.Default}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Text.OnAccent}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Accent.Default}"/>
+    <Setter Property="FontWeight" Value="Bold"/>
+    <Setter Property="Padding" Value="14,7"/>
+  </Style>
+  <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Accent.Hover}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Accent.Hover}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Text.OnAccent}"/>
+  </Style>
+  <Style Selector="Button.primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Accent.Pressed}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Accent.Pressed}"/>
+  </Style>
+  <Style Selector="Button.primary:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Text.Primary}"/>
+  </Style>
+  <Style Selector="Button.primary:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Accent.Subtle}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Accent.Subtle}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Text.Muted}"/>
+  </Style>
+  <!-- Secondary: outlined, for alternatives next to a primary button (Cancel, Browse…). -->
+  <Style Selector="Button.secondary">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Border.Strong}"/>
+    <Setter Property="Padding" Value="12,7"/>
+  </Style>
+  <Style Selector="Button.secondary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.Elevated}"/>
+    <Setter Property="BorderBrush" Value="#4A4A58"/>
+  </Style>
+  <Style Selector="Button.secondary:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
+  <!-- Destructive: delete, reset, clear. Outlined in the error colour; never the default button. -->
+  <Style Selector="Button.danger">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Status.Error}"/>
+    <Setter Property="BorderBrush" Value="#6A1F2A"/>
+    <Setter Property="Padding" Value="12,7"/>
+  </Style>
+  <Style Selector="Button.danger:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Status.ErrorSubtle}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Status.Error}"/>
+    <Setter Property="Foreground" Value="#FF8A95"/>
+  </Style>
+  <Style Selector="Button.danger:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#3E1018"/>
+  </Style>
+  <Style Selector="Button.danger:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Status.Error}"/>
+  </Style>
+  <Style Selector="Button.danger:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
+  <!-- Icon button: square, icon only; always has a tooltip and an accessible name (Ui.IconButton). -->
+  <Style Selector="Button.icon">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="Padding" Value="6"/>
+    <Setter Property="MinWidth" Value="32"/>
+    <Setter Property="MinHeight" Value="32"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="Button.icon:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.Hover}"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+  </Style>
+  <Style Selector="Button.icon:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+  </Style>
+  <Style Selector="Button.icon:disabled">
+    <Setter Property="Opacity" Value="0.4"/>
+  </Style>
+  <!-- Text button: link-like, for minor actions inside text and notes. -->
+  <Style Selector="Button.link">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Accent.Text}"/>
+    <Setter Property="Padding" Value="4,2"/>
+  </Style>
+  <Style Selector="Button.link:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.HotCoreBrush}"/>
+  </Style>
+  <!-- Compact toolbar buttons (editors) -->
+  <Style Selector="Button.tool">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Border.Default}"/>
+    <Setter Property="Padding" Value="9,4"/>
+    <Setter Property="MinHeight" Value="{DynamicResource Lxs.Control.CompactHeight}"/>
+    <Setter Property="FontSize" Value="{DynamicResource Lxs.Font.Small}"/>
+  </Style>
+  <Style Selector="Button.tool:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.Elevated}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Border.Strong}"/>
+  </Style>
+  <Style Selector="Button.tool:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Border.Separator}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Text.Muted}"/>
+  </Style>
+  <Style Selector="Button.tool.danger">
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Status.Error}"/>
+  </Style>
+
+  <!-- Selectable cards (modes, dialog options) -->
+  <Style Selector="Button.card">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.Panel}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Border.Default}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource Lxs.Radius.Panel}"/>
+    <Setter Property="Padding" Value="12,10"/>
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    <Setter Property="MinHeight" Value="60"/>
+  </Style>
+  <Style Selector="Button.card.compact">
+    <Setter Property="CornerRadius" Value="{DynamicResource Lxs.Radius.Control}"/>
+    <Setter Property="MinHeight" Value="40"/>
+    <Setter Property="Padding" Value="10,6"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+  </Style>
+  <Style Selector="Button.card.dark">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.App}"/>
+  </Style>
+  <Style Selector="Button.card:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#141418"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Border.Strong}"/>
+  </Style>
+  <Style Selector="Button.card.selected">
+    <Setter Property="Background" Value="#1C0A0E"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Accent.Default}"/>
+  </Style>
+  <Style Selector="Button.card.compact.selected">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Accent.Subtle}"/>
+  </Style>
+  <Style Selector="Button.card.selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#26100F"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Accent.Default}"/>
+  </Style>
+  <Style Selector="Button.card:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.Sunken}"/>
+    <Setter Property="Opacity" Value="0.55"/>
+  </Style>
+
+  <!-- Segmented control: a row of buttons inside Border.segments -->
+  <Style Selector="Border.segments">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.Panel}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Border.Default}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource Lxs.Radius.Control}"/>
+    <Setter Property="Padding" Value="3"/>
+  </Style>
+  <Style Selector="Button.segment">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Text.Secondary}"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="5"/>
+    <Setter Property="Padding" Value="12,5"/>
+  </Style>
+  <Style Selector="Button.segment.selected">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Accent.Subtle}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Text.Primary}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Accent.Default}"/>
+  </Style>
+  <!-- Navigation entries (Settings sidebar): left-aligned, selected = subtle accent with a red edge -->
+  <Style Selector="Button.nav">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Text.Secondary}"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="2,0,0,0"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource Lxs.Radius.Control}"/>
+    <Setter Property="Padding" Value="10,7"/>
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    <Setter Property="HorizontalContentAlignment" Value="Left"/>
+  </Style>
+  <Style Selector="Button.nav:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.Elevated}"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Text.Primary}"/>
+  </Style>
+  <Style Selector="Button.nav.selected">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Accent.Subtle}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Accent.Default}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Text.Primary}"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+  <Style Selector="Button.nav.selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Accent.SubtleHover}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Accent.Default}"/>
+  </Style>
+  <Style Selector="Button.nav.dimmed">
+    <Setter Property="Opacity" Value="0.45"/>
+  </Style>
+
+  <!-- ============================================================ Lists, tabs, expanders -->
+  <Style Selector="ListBox">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Surface.Sunken}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Lxs.Border.Default}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource Lxs.Radius.Control}"/>
+  </Style>
+  <Style Selector="ListBoxItem">
+    <Setter Property="Padding" Value="10,6"/>
+  </Style>
+  <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Accent.Subtle}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Text.Primary}"/>
+  </Style>
+  <Style Selector="ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Accent.SubtleHover}"/>
+  </Style>
+  <Style Selector="ListBoxItem:selected:focus /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lxs.Accent.SubtleHover}"/>
+  </Style>
+  <!-- Tabs: compact (the toolkit's default is a 24 px headline) with the red underline for the selected tab -->
+  <Style Selector="TabItem">
+    <Setter Property="FontSize" Value="{DynamicResource Lxs.Font.Heading}"/>
+    <Setter Property="MinHeight" Value="36"/>
+    <Setter Property="Padding" Value="10,4"/>
+  </Style>
+  <Style Selector="TabItem:selected">
+    <Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+  <Style Selector="Expander">
+    <Setter Property="CornerRadius" Value="{DynamicResource Lxs.Radius.Control}"/>
+  </Style>
+
+  <!-- ============================================================ Menus and tooltips -->
+  <Style Selector="MenuItem:disabled > Image">
+    <Setter Property="Opacity" Value="0.3"/>
+  </Style>
+  <!-- Destructive menu entries (each asks for confirmation) -->
+  <Style Selector="MenuItem.danger">
+    <Setter Property="Foreground" Value="{DynamicResource Lxs.Status.Error}"/>
+  </Style>
+  <Style Selector="ContextMenu">
+    <Setter Property="CornerRadius" Value="{DynamicResource Lxs.Radius.Panel}"/>
+  </Style>
+  <!-- Submenus get the same rounded panel as the main menu. -->
+  <Style Selector="MenuItem /template/ Border#PART_SubMenuBorder">
+    <Setter Property="CornerRadius" Value="{DynamicResource Lxs.Radius.Panel}"/>
+  </Style>
+  <Style Selector="ToolTip">
+    <Setter Property="MaxWidth" Value="380"/>
+    <Setter Property="Padding" Value="9,6"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource Lxs.Radius.Control}"/>
+  </Style>
+</Styles>

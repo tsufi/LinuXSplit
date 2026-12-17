@@ -1,0 +1,4 @@
+html, body { margin: 0; background: transparent; }
+#opaque { position: absolute; left: 0; top: 0; width: 200px; height: 200px; background: rgb(255, 0, 0); }
+#half { position: absolute; left: 200px; top: 0; width: 200px; height: 200px; background: rgba(0, 255, 0, 0.5); }
+#time { position: absolute; left: 0; top: 220px; font: 700 40px monospace; color: #fff; }

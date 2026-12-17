@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linuxsplit.invalid/schema/community-index-1.json",
+  "title": "LinuXSplit community index, format 1",
+  "type": "object",
+  "required": ["lxsCommunityIndex", "entries"],
+  "properties": {
+    "lxsCommunityIndex": { "const": 1 },
+    "name": { "type": "string", "maxLength": 80 },
+    "description": { "type": "string", "maxLength": 1000 },
+    "updated": { "type": "string", "format": "date-time" },
+    "entries": { "type": "array", "maxItems": 5000, "items": { "$ref": "#/$defs/entry" } }
+  },
+  "$defs": {
+    "file": {
+      "type": "object",
+      "required": ["url", "sha256", "size"],
+      "properties": {
+        "url": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "size": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "strings": { "type": "array", "maxItems": 30, "items": { "type": "string", "maxLength": 100 } },
+    "entry": {
+      "type": "object",
+      "required": ["id", "type", "name", "version", "license", "download"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,63}$" },
+        "type": { "type": "string", "description": "lxsva, theme or layout; other types are shown as incompatible" },
+        "name": { "type": "string", "maxLength": 80 },
+        "version": { "type": "string", "pattern": "^[A-Za-z0-9.+-]{1,20}$" },
+        "author": { "type": "string", "maxLength": 80 },
+        "license": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "setup": { "type": "string", "maxLength": 2000 },
+        "games": { "$ref": "#/$defs/strings" },
+        "categories": { "$ref": "#/$defs/strings" },
+        "platforms": { "$ref": "#/$defs/strings" },
+        "captureMethods": { "$ref": "#/$defs/strings" },
+        "tags": { "$ref": "#/$defs/strings" },
+        "requires": { "type": "object", "properties": { "linuxsplit": { "type": "string" }, "format": { "type": "integer", "minimum": 1 } } },
+        "download": { "$ref": "#/$defs/file" },
+        "previews": { "type": "array", "maxItems": 4, "items": { "$ref": "#/$defs/file" } },
+        "homepage": { "type": "string", "pattern": "^https://" },
+        "issues": { "type": "string", "pattern": "^https://" },
+        "published": { "type": "string" }
+      }
+    }
+  }
+}

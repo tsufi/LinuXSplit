@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Roslyn compiles ASL action bodies, as LiveSplit does (MIT). -->
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.0.0" />
+    <PackageReference Include="Wasmtime" Version="50.0.1" />
+    <ProjectReference Include="..\LinuxSplit.Compat\LinuxSplit.Compat.csproj" />
+    <ProjectReference Include="..\LinuxSplit.Timing\LinuxSplit.Timing.csproj" />
+    <ProjectReference Include="..\LinuxSplit.Layout\LinuxSplit.Layout.csproj" />
+    <ProjectReference Include="..\LinuxSplit.Integration\LinuxSplit.Integration.csproj" />
+    <ProjectReference Include="..\LinuxSplit.Web\LinuxSplit.Web.csproj" />
+    <ProjectReference Include="..\LinuxSplit.Visual\LinuxSplit.Visual.csproj" />
+    <ProjectReference Include="..\LinuxSplit.Community\LinuxSplit.Community.csproj" />
+    <ProjectReference Include="..\LinuxSplit.Library\LinuxSplit.Library.csproj" />
+  </ItemGroup>
+</Project>

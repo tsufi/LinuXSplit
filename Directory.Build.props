@@ -1,0 +1,17 @@
+<Project>
+  <!-- One version for the application, libraries and packages (docs/versioning.md). 0.1.0-alpha.1 is the first public
+       testing alpha; development phases (Phase 1-14) are not version numbers. -->
+  <PropertyGroup>
+    <VersionPrefix>0.1.0</VersionPrefix>
+    <VersionSuffix>alpha.1</VersionSuffix>
+    <Product>LinuXSplit</Product>
+    <Copyright>Copyright (C) 2026 the LinuXSplit contributors</Copyright>
+    <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
+    <Company>LinuXSplit contributors</Company>
+    <!-- CI passes SourceRevisionId (git commit) so the informational version reads 0.1.0-alpha.1+abc1234. -->
+    <Deterministic>true</Deterministic>
+    <!-- Release builds map source paths to /_/ so no machine's paths (home, runner, project folder) end up in
+         shipped assemblies; packaging/check-contents.sh enforces it. -->
+    <ContinuousIntegrationBuild Condition="'$(Configuration)' == 'Release'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+</Project>

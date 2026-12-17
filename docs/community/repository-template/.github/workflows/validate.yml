@@ -1,0 +1,19 @@
+# Validates the index on every pull request with a LinuXSplit release package (no SDK).
+# Set LINUXSPLIT_URL and LINUXSPLIT_SHA256 to a published release before using this template.
+name: Validate index
+on: [pull_request, push]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      LINUXSPLIT_URL: "https://example.invalid/linuxsplit-VERSION-linux-x64.tar.gz"
+      LINUXSPLIT_SHA256: "replace-with-the-release-checksum"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get LinuXSplit (pinned by checksum)
+        run: |
+          curl -fsSL "$LINUXSPLIT_URL" -o linuxsplit.tar.gz
+          echo "$LINUXSPLIT_SHA256  linuxsplit.tar.gz" | sha256sum -c -
+          mkdir lxs && tar -xzf linuxsplit.tar.gz -C lxs --strip-components=1
+      - name: Validate
+        run: lxs/app/linuxsplit --community-validate .

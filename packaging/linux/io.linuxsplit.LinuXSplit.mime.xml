@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- LinuXSplit's own file type. LiveSplit's .lss/.lsl files are imported from inside LinuXSplit and are not claimed. -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-linuxsplit-visual-autosplitter">
+    <comment>LinuXSplit visual autosplitter package</comment>
+    <sub-class-of type="application/zip"/>
+    <glob pattern="*.lxsva"/>
+    <icon name="io.linuxsplit.LinuXSplit"/>
+  </mime-type>
+</mime-info>

@@ -1,0 +1,161 @@
+<!--
+  Split Ring design tokens: the one place for the application's colours (docs/development/design-system.md).
+  Windows built in code use them through Ui.cs (Ui.Success, Ui.Brush("Lxs.…")); styles use DynamicResource.
+  Timer layouts and web display themes draw their own, user-configurable colours and never use these.
+  The brand keys (Void, Panel, Line, Ember, NeonRed, …) are kept; the semantic keys below are what new code uses.
+-->
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Brand palette (docs/branding/BRAND.md) -->
+  <Color x:Key="Lxs.VoidColor">#050506</Color>  <!-- App background -->
+  <Color x:Key="Lxs.PanelColor">#0E0E11</Color>  <!-- Cards, rows -->
+  <Color x:Key="Lxs.LineColor">#22222A</Color>  <!-- Borders -->
+  <Color x:Key="Lxs.EmberColor">#3A0F16</Color>  <!-- Active row, unlit segments -->
+  <Color x:Key="Lxs.NeonRedColor">#FF2A3D</Color>  <!-- Brand, focus, behind -->
+  <Color x:Key="Lxs.HotCoreColor">#FFC2C8</Color>  <!-- Neon highlight -->
+  <Color x:Key="Lxs.TextColor">#F2F2F5</Color>  <!-- Primary text -->
+  <Color x:Key="Lxs.MutedColor">#8E8E99</Color>  <!-- Labels -->
+  <Color x:Key="Lxs.AheadColor">#3DFFA0</Color>  <!-- Ahead of comparison -->
+  <Color x:Key="Lxs.BehindColor">#FF2A3D</Color>  <!-- Behind comparison -->
+  <Color x:Key="Lxs.GoldColor">#FFD23F</Color>  <!-- Gold split / best segment -->
+
+  <!-- Surfaces (darkest to lightest) -->
+  <Color x:Key="Lxs.Surface.AppColor">#050506</Color>      <!-- window background, inputs -->
+  <Color x:Key="Lxs.Surface.SunkenColor">#0A0A0C</Color>   <!-- tables, logs, headers -->
+  <Color x:Key="Lxs.Surface.PanelColor">#0E0E11</Color>    <!-- panels, cards, navigation -->
+  <Color x:Key="Lxs.Surface.ElevatedColor">#16161B</Color> <!-- buttons, menus, tooltips, dialogs -->
+  <Color x:Key="Lxs.Surface.HoverColor">#1E1E24</Color>    <!-- pointer over an interactive surface -->
+  <Color x:Key="Lxs.Surface.PressedColor">#26262E</Color>
+  <!-- Text -->
+  <Color x:Key="Lxs.Text.PrimaryColor">#F2F2F5</Color>
+  <Color x:Key="Lxs.Text.SecondaryColor">#B5B5BF</Color>
+  <Color x:Key="Lxs.Text.MutedColor">#8E8E99</Color>       <!-- 6.1:1 on panels -->
+  <Color x:Key="Lxs.Text.DisabledColor">#5E5E69</Color>
+  <Color x:Key="Lxs.Text.OnAccentColor">#050506</Color>
+  <!-- Lines -->
+  <Color x:Key="Lxs.Border.DefaultColor">#22222A</Color>
+  <Color x:Key="Lxs.Border.StrongColor">#3A3A46</Color>    <!-- hover, input outlines -->
+  <Color x:Key="Lxs.Border.SeparatorColor">#1A1A20</Color>
+  <!-- Accent: primary actions, focus, the selected item. Not for every control. -->
+  <Color x:Key="Lxs.Accent.DefaultColor">#FF2A3D</Color>
+  <Color x:Key="Lxs.Accent.HoverColor">#FF4D5D</Color>
+  <Color x:Key="Lxs.Accent.PressedColor">#D91F31</Color>
+  <Color x:Key="Lxs.Accent.SubtleColor">#3A0F16</Color>    <!-- selected background (ember) -->
+  <Color x:Key="Lxs.Accent.SubtleHoverColor">#4A1420</Color>
+  <Color x:Key="Lxs.Accent.TextColor">#FF8A95</Color>      <!-- red text on dark surfaces (links, outline pills) -->
+  <Color x:Key="Lxs.FocusColor">#FF2A3D</Color>
+  <!-- Status: always paired with a word or an icon, never colour alone -->
+  <Color x:Key="Lxs.Status.SuccessColor">#3DFFA0</Color>
+  <Color x:Key="Lxs.Status.SuccessSubtleColor">#0D2A1D</Color>
+  <Color x:Key="Lxs.Status.WarningColor">#FFD23F</Color>
+  <Color x:Key="Lxs.Status.WarningSubtleColor">#2E2608</Color>
+  <Color x:Key="Lxs.Status.ErrorColor">#FF5A6A</Color>
+  <Color x:Key="Lxs.Status.ErrorSubtleColor">#2E0C12</Color>
+  <Color x:Key="Lxs.Status.InfoColor">#9CC3F5</Color>
+  <Color x:Key="Lxs.Status.InfoSubtleColor">#111A27</Color>
+  <Color x:Key="Lxs.Status.NeutralColor">#8E8E99</Color>
+  <!-- Layout Editor live preview on the timer window: orange, distinct from every status colour -->
+  <Color x:Key="Lxs.PreviewColor">#E0B45309</Color>
+
+  <SolidColorBrush x:Key="Lxs.VoidBrush" Color="{StaticResource Lxs.VoidColor}"/>
+  <SolidColorBrush x:Key="Lxs.PanelBrush" Color="{StaticResource Lxs.PanelColor}"/>
+  <SolidColorBrush x:Key="Lxs.LineBrush" Color="{StaticResource Lxs.LineColor}"/>
+  <SolidColorBrush x:Key="Lxs.EmberBrush" Color="{StaticResource Lxs.EmberColor}"/>
+  <SolidColorBrush x:Key="Lxs.NeonRedBrush" Color="{StaticResource Lxs.NeonRedColor}"/>
+  <SolidColorBrush x:Key="Lxs.HotCoreBrush" Color="{StaticResource Lxs.HotCoreColor}"/>
+  <SolidColorBrush x:Key="Lxs.TextBrush" Color="{StaticResource Lxs.TextColor}"/>
+  <SolidColorBrush x:Key="Lxs.MutedBrush" Color="{StaticResource Lxs.MutedColor}"/>
+  <SolidColorBrush x:Key="Lxs.AheadBrush" Color="{StaticResource Lxs.AheadColor}"/>
+  <SolidColorBrush x:Key="Lxs.BehindBrush" Color="{StaticResource Lxs.BehindColor}"/>
+  <SolidColorBrush x:Key="Lxs.GoldBrush" Color="{StaticResource Lxs.GoldColor}"/>
+  <SolidColorBrush x:Key="Lxs.IconBrush" Color="{StaticResource Lxs.TextColor}"/>
+
+  <SolidColorBrush x:Key="Lxs.Surface.App" Color="{StaticResource Lxs.Surface.AppColor}"/>
+  <SolidColorBrush x:Key="Lxs.Surface.Sunken" Color="{StaticResource Lxs.Surface.SunkenColor}"/>
+  <SolidColorBrush x:Key="Lxs.Surface.Panel" Color="{StaticResource Lxs.Surface.PanelColor}"/>
+  <SolidColorBrush x:Key="Lxs.Surface.Elevated" Color="{StaticResource Lxs.Surface.ElevatedColor}"/>
+  <SolidColorBrush x:Key="Lxs.Surface.Hover" Color="{StaticResource Lxs.Surface.HoverColor}"/>
+  <SolidColorBrush x:Key="Lxs.Surface.Pressed" Color="{StaticResource Lxs.Surface.PressedColor}"/>
+  <SolidColorBrush x:Key="Lxs.Text.Primary" Color="{StaticResource Lxs.Text.PrimaryColor}"/>
+  <SolidColorBrush x:Key="Lxs.Text.Secondary" Color="{StaticResource Lxs.Text.SecondaryColor}"/>
+  <SolidColorBrush x:Key="Lxs.Text.Muted" Color="{StaticResource Lxs.Text.MutedColor}"/>
+  <SolidColorBrush x:Key="Lxs.Text.Disabled" Color="{StaticResource Lxs.Text.DisabledColor}"/>
+  <SolidColorBrush x:Key="Lxs.Text.OnAccent" Color="{StaticResource Lxs.Text.OnAccentColor}"/>
+  <SolidColorBrush x:Key="Lxs.Border.Default" Color="{StaticResource Lxs.Border.DefaultColor}"/>
+  <SolidColorBrush x:Key="Lxs.Border.Strong" Color="{StaticResource Lxs.Border.StrongColor}"/>
+  <SolidColorBrush x:Key="Lxs.Border.Separator" Color="{StaticResource Lxs.Border.SeparatorColor}"/>
+  <SolidColorBrush x:Key="Lxs.Accent.Default" Color="{StaticResource Lxs.Accent.DefaultColor}"/>
+  <SolidColorBrush x:Key="Lxs.Accent.Hover" Color="{StaticResource Lxs.Accent.HoverColor}"/>
+  <SolidColorBrush x:Key="Lxs.Accent.Pressed" Color="{StaticResource Lxs.Accent.PressedColor}"/>
+  <SolidColorBrush x:Key="Lxs.Accent.Subtle" Color="{StaticResource Lxs.Accent.SubtleColor}"/>
+  <SolidColorBrush x:Key="Lxs.Accent.SubtleHover" Color="{StaticResource Lxs.Accent.SubtleHoverColor}"/>
+  <SolidColorBrush x:Key="Lxs.Accent.Text" Color="{StaticResource Lxs.Accent.TextColor}"/>
+  <SolidColorBrush x:Key="Lxs.Focus" Color="{StaticResource Lxs.FocusColor}"/>
+  <SolidColorBrush x:Key="Lxs.Status.Success" Color="{StaticResource Lxs.Status.SuccessColor}"/>
+  <SolidColorBrush x:Key="Lxs.Status.SuccessSubtle" Color="{StaticResource Lxs.Status.SuccessSubtleColor}"/>
+  <SolidColorBrush x:Key="Lxs.Status.Warning" Color="{StaticResource Lxs.Status.WarningColor}"/>
+  <SolidColorBrush x:Key="Lxs.Status.WarningSubtle" Color="{StaticResource Lxs.Status.WarningSubtleColor}"/>
+  <SolidColorBrush x:Key="Lxs.Status.Error" Color="{StaticResource Lxs.Status.ErrorColor}"/>
+  <SolidColorBrush x:Key="Lxs.Status.ErrorSubtle" Color="{StaticResource Lxs.Status.ErrorSubtleColor}"/>
+  <SolidColorBrush x:Key="Lxs.Status.Info" Color="{StaticResource Lxs.Status.InfoColor}"/>
+  <SolidColorBrush x:Key="Lxs.Status.InfoSubtle" Color="{StaticResource Lxs.Status.InfoSubtleColor}"/>
+  <SolidColorBrush x:Key="Lxs.Status.Neutral" Color="{StaticResource Lxs.Status.NeutralColor}"/>
+  <SolidColorBrush x:Key="Lxs.Preview" Color="{StaticResource Lxs.PreviewColor}"/>
+
+  <!-- Shapes -->
+  <CornerRadius x:Key="Lxs.Radius.Small">4</CornerRadius>     <!-- pills inside tables, swatches -->
+  <CornerRadius x:Key="Lxs.Radius.Control">6</CornerRadius>   <!-- buttons, inputs, list items -->
+  <CornerRadius x:Key="Lxs.Radius.Panel">10</CornerRadius>    <!-- panels, cards, dialogs, menus -->
+  <!-- Typography (application chrome only; timer fonts are the layout's) -->
+  <x:Double x:Key="Lxs.Font.Title">16</x:Double>
+  <x:Double x:Key="Lxs.Font.Heading">15</x:Double>
+  <x:Double x:Key="Lxs.Font.Body">14</x:Double>
+  <x:Double x:Key="Lxs.Font.Small">12</x:Double>
+  <x:Double x:Key="Lxs.Font.Caption">11</x:Double>
+  <!-- Control heights: one row height for buttons, inputs and combo boxes -->
+  <x:Double x:Key="Lxs.Control.Height">32</x:Double>
+  <x:Double x:Key="Lxs.Control.CompactHeight">28</x:Double>
+
+  <!-- Menus (timer context menu): panel surface, ember hover, dimmed disabled entries, muted hotkey labels. -->
+  <SolidColorBrush x:Key="MenuFlyoutPresenterBackground" Color="#0E0E11"/>
+  <SolidColorBrush x:Key="MenuFlyoutPresenterBorderBrush" Color="#2C2C36"/>
+  <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPointerOver" Color="#3A0F16"/>
+  <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPressed" Color="#4A1420"/>
+  <SolidColorBrush x:Key="MenuFlyoutItemForegroundPointerOver" Color="#F2F2F5"/>
+  <SolidColorBrush x:Key="MenuFlyoutItemForegroundPressed" Color="#F2F2F5"/>
+  <SolidColorBrush x:Key="MenuFlyoutItemForegroundDisabled" Color="#5E5E69"/>
+  <SolidColorBrush x:Key="MenuFlyoutItemKeyboardAcceleratorTextForeground" Color="#8E8E99"/>
+  <SolidColorBrush x:Key="MenuFlyoutItemKeyboardAcceleratorTextForegroundPointerOver" Color="#FFC2C8"/>
+  <SolidColorBrush x:Key="MenuFlyoutItemKeyboardAcceleratorTextForegroundDisabled" Color="#3E3E47"/>
+  <SolidColorBrush x:Key="MenuFlyoutSubItemChevron" Color="#8E8E99"/>
+  <SolidColorBrush x:Key="MenuFlyoutSubItemChevronPointerOver" Color="#F2F2F5"/>
+  <SolidColorBrush x:Key="MenuFlyoutSubItemChevronSubMenuOpened" Color="#FF2A3D"/>
+  <SolidColorBrush x:Key="MenuFlyoutSubItemChevronDisabled" Color="#3E3E47"/>
+
+  <!-- Fluent overrides: checked boxes and selected list items use the subtle accent (ember + red outline), so red
+       stays for primary actions, focus and the selected row instead of filling every checkbox. -->
+  <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked" Color="#3A0F16"/>
+  <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" Color="#4A1420"/>
+  <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPressed" Color="#26262E"/>
+  <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeChecked" Color="#FF2A3D"/>
+  <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeCheckedPointerOver" Color="#FF4D5D"/>
+  <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeCheckedPressed" Color="#D91F31"/>
+  <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="#F2F2F5"/>
+  <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" Color="#F2F2F5"/>
+  <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillIndeterminate" Color="#3A0F16"/>
+  <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeIndeterminate" Color="#FF2A3D"/>
+  <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundIndeterminate" Color="#F2F2F5"/>
+  <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUnchecked" Color="#5E5E69"/>
+  <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUncheckedPointerOver" Color="#8E8E99"/>
+  <SolidColorBrush x:Key="SystemControlHighlightListAccentLowBrush" Color="#3A0F16"/>
+  <SolidColorBrush x:Key="SystemControlHighlightListAccentMediumBrush" Color="#4A1420"/>
+  <SolidColorBrush x:Key="SystemControlHighlightListAccentHighBrush" Color="#561826"/>
+  <SolidColorBrush x:Key="ToolTipBackground" Color="#16161B"/>
+  <SolidColorBrush x:Key="ToolTipBorderBrush" Color="#3A3A46"/>
+  <SolidColorBrush x:Key="ToolTipForeground" Color="#F2F2F5"/>
+  <x:Double x:Key="ToolTipContentThemeFontSize">12</x:Double>
+
+  <!-- JetBrains Mono is bundled (Assets/Fonts, SIL OFL 1.1); tabular figures for times. -->
+  <FontFamily x:Key="Lxs.TimeFont">avares://linuxsplit/Assets/Fonts#JetBrains Mono</FontFamily>
+</ResourceDictionary>

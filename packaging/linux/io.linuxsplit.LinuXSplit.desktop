@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=LinuXSplit
+GenericName=Speedrun Timer
+Comment=Speedrun timer with autosplitters, LiveSplit compatibility and OBS overlays
+Exec=linuxsplit %f
+Icon=io.linuxsplit.LinuXSplit
+Terminal=false
+Categories=Game;
+Keywords=speedrun;timer;splits;livesplit;autosplitter;
+MimeType=application/x-linuxsplit-visual-autosplitter;
+StartupWMClass=linuxsplit
+StartupNotify=true
