@@ -45,7 +45,7 @@ internal sealed class BrowserShot : IAsyncDisposable
         try
         {
             string portFile = Path.Combine(profile, "DevToolsActivePort");
-            for (int i = 0; i < 200 && !File.Exists(portFile); i++) await Task.Delay(50);
+            for (int i = 0; i < 600 && !File.Exists(portFile); i++) await Task.Delay(50);  // up to 30 s: a cold first start on CI runners can exceed 10 s
             await Task.Delay(100);
             int port = int.Parse(File.ReadAllLines(portFile)[0]);
             JsonArray targets = [];
